@@ -1,7 +1,5 @@
 
-   @'
-   target/
-   .settings/
-   .classpath
-   .project
-   '@ | Set-Content -Encoding ascii .gitignore
+target/
+.settings/
+.classpath
+.project
