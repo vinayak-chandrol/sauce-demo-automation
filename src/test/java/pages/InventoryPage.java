@@ -1,5 +1,6 @@
 package pages;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -17,6 +18,7 @@ public class InventoryPage {
 	private final By addToCartButton = By.className("btn_primary");
 	private final By removeFromCartButton = By.className("btn_secondary");
 	private final By sortDropdown = By.className("product_sort_container");
+	private final By itemPrice = By.className("inventory_item_price");
 	
 		
 	public InventoryPage(WebDriver driver){
@@ -80,6 +82,42 @@ public class InventoryPage {
 			
 			WebElement sort = driver.findElement(sortDropdown);
 			Select select = new Select(sort);
+			
+			select.selectByVisibleText(choice);
+			return;
+		}
+		
+		public List<BigDecimal> getProductPrices() {
+			
+			List<BigDecimal> prices = new ArrayList<>();
+			
+			for(WebElement card : driver.findElements(productCards)){
+				String priceString = card.findElement(itemPrice).getText();
+				String price = priceString.replace("$","").trim();
+				
+				prices.add(new BigDecimal(price));
+			}
+			
+			return prices;
+			
+		}
+		
+		public void openProductDetails(String product) {
+			
+			for(WebElement card : driver.findElements(productCards)) {
+				
+				WebElement productElement = card.findElement(productName);
+				
+				if(product.equals(productElement)) {
+					productElement.click();
+					return;
+				}
+			}
+			
+			throw new NoSuchElementException(
+					"No product found "+product
+					);
+			
 		}
 
 
