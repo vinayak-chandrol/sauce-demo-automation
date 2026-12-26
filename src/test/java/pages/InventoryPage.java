@@ -19,8 +19,7 @@ public class InventoryPage {
 	private final By removeFromCartButton = By.className("btn_secondary");
 	private final By sortDropdown = By.className("product_sort_container");
 	private final By itemPrice = By.className("inventory_item_price");
-	
-		
+			
 	public InventoryPage(WebDriver driver){
 		this.driver=driver;
 	}
@@ -98,26 +97,22 @@ public class InventoryPage {
 				prices.add(new BigDecimal(price));
 			}
 			
-			return prices;
-			
+			return prices;			
 		}
+	
 		
 		public void openProductDetails(String product) {
 			
-			for(WebElement card : driver.findElements(productCards)) {
-				
-				WebElement productElement = card.findElement(productName);
-				
+			for(WebElement card : driver.findElements(productCards)) {			
+				WebElement productElement = card.findElement(productName);				
 				if(product.equals(productElement)) {
 					productElement.click();
 					return;
 				}
-			}
-			
+			}			
 			throw new NoSuchElementException(
 					"No product found "+product
 					);
-			
 		}
 
 
