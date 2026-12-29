@@ -9,7 +9,7 @@ import pages.LoginPage;
 
 public class LoginTest extends BaseTest {
 	
-	@Test
+	@Test()
 	public void validLoginOpensProductsPage(){
 		LoginPage loginPage = new LoginPage(driver);
 		loginPage.login("standard_user", "secret_sauce");

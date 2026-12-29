@@ -29,6 +29,10 @@ public class InventoryPage {
 		return driver.findElement(heading).getText();
 	}
 	
+	public int getProductsCount() {
+		return driver.findElements(productCards).size();
+	}
+	
 	//method to get all the products name 
 	
 	public List<String> getProductNames(){
